@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOLARA – Smart Coaching & Education Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="spin"></div><b>XOLARA</b></div>
+
+<div id="prog"></div>
+<!-- HEADER -->
+<header id="top">
+  <a class="logo" href="#home"><span class="mark">X</span> <span>XOLARA</span></a>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#courses">Courses</a><a href="#admission">Admission</a>
+    <a href="#portal">Student Portal</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+    <button type="button" class="mob-only" id="adminBtn2">Admin Login</button>
+  </nav>
+  <div class="hactions">
+    <a href="#homework" class="btn small hw-btn">Homework</a>
+    <button id="themeBtn" class="icon" aria-label="Toggle theme">☾</button>
+    <button id="adminBtn" class="btn small ghost">Admin Login</button>
+    <button id="burger" class="icon" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="badge">Admissions open for the new session</p>
+      <h1>BUILD YOUR FUTURE WITH XOLARA</h1>
+      <p class="sub">Learn Smarter. Grow Faster. Achieve More.</p>
+      <p class="slider"><span>Master</span> <span id="subjectText">Mathematics</span></p>
+      <div class="actions">
+        <a href="#admission" class="btn">Apply for Admission</a>
+        <a href="#courses" class="btn ghost">Explore Courses</a>
+        <a href="#homework" class="btn ghost">Homework Portal</a>
+      </div>
+    </div>
+    <div class="orbit">
+      <div class="core">X</div>
+      <div id="orbitItems"></div>
+      <p class="orbit-cap hidden" id="topCap">Our Toppers</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOMEWORK PORTAL -->
+<section id="homework" class="wrap">
+  <h2>Homework Portal</h2>
+  <p class="lead">Students see homework for their own class. Teachers upload homework. Login details are given by the institute.</p>
+  <div id="hwBox" class="glass"></div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="wrap stats">
+  <div class="glass"><b data-count="1200">0</b><span>Students guided*</span></div>
+  <div class="glass"><b data-count="25">0</b><span>Expert teachers*</span></div>
+  <div class="glass"><b data-count="95">0</b><span>% results target*</span></div>
+  <div class="glass"><b data-count="12">0</b><span>Years of teaching*</span></div>
+  <p class="note">*Sample figures for demo. Replace with real data.</p>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="wrap">
+  <h2>Our Courses</h2><p class="lead">Structured classes from 6 to 12 with concept-first teaching.</p>
+  <div id="courseGrid" class="grid"></div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="wrap">
+  <h2>Online Admission</h2>
+  <p class="lead">Submitting this form creates an application only. Admission is confirmed after review by XOLARA.</p>
+  <form id="admForm" class="glass form" novalidate>
+    <label>Student Full Name<input id="name" required></label>
+    <label>Father's Name<input id="father" required></label>
+    <label>Mother's Name<input id="mother" required></label>
+    <label>Date of Birth<input id="dob" type="date" required></label>
+    <label>Mobile Number<input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 digits" required></label>
+    <label>WhatsApp Number<input id="wa" inputmode="numeric" maxlength="10" placeholder="10 digits" required></label>
+    <label>Email<input id="email" type="email" required></label>
+    <label>Select Class<select id="cls" required><option value="">Choose class</option></select></label>
+    <fieldset class="full"><legend>Select Subjects</legend><div id="subjects" class="chips"><small>Choose a class first.</small></div></fieldset>
+    <label class="full">Full Address<textarea id="address" rows="2" required></textarea></label>
+    <label class="full">Previous School Name<input id="school" required></label>
+    <ul id="formErr" class="err full" role="alert"></ul>
+    <button class="btn full" type="submit">Submit Application</button>
+  </form>
+  <div id="success" class="glass hidden">
+    <div id="receipt"></div>
+    <div class="actions"><button class="btn" id="printBtn">Print Receipt</button><button class="btn ghost" id="newApp">New Application</button></div>
+  </div>
+</section>
+
+<!-- STUDENT PORTAL -->
+<section id="portal" class="wrap">
+  <h2>Student Portal</h2><p class="lead">Check your application status with your Application ID.</p>
+  <div class="glass inline">
+    <input id="trackId" placeholder="e.g. XOL-2026-12345"><button class="btn" id="trackBtn">Check Status</button>
+  </div>
+  <div id="trackOut" class="glass hidden"></div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers" class="wrap">
+  <h2>Our Teachers</h2><p class="lead">Meet the mentors behind XOLARA.</p>
+  <div id="teacherGrid" class="grid"></div>
+</section>
+
+<!-- NOTICES & ABOUT -->
+<section id="about" class="wrap">
+  <h2>About XOLARA</h2>
+  <p class="lead">XOLARA is a smart coaching institute focused on clear concepts, regular practice and personal mentoring for students of Class 6 to 12.</p>
+  <div class="two">
+    <div class="glass"><h3>Notice Board</h3><ul class="notice">
+      <li>Sample: New batches for Class 9–12 start next month.</li>
+      <li>Sample: Monthly test every first Sunday.</li>
+      <li>Sample: Parent-teacher meeting on the last Saturday.</li>
+      <li>Sample: Doubt-clearing class every Friday evening.</li></ul></div>
+    <div class="glass"><h3>Testimonials</h3><p class="note">Demo content for illustration.</p>
+      <blockquote id="quote"></blockquote><p id="quoteBy" class="muted"></p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap">
+  <h2>Contact Us</h2>
+  <div class="two">
+    <div class="glass"><h3>Get in touch</h3>
+      <p><span>WhatsApp:</span> <b>9905847357</b></p><p>Timings: Mon–Sat, 8 AM – 7 PM</p>
+      <p class="muted">Add your address and email here.</p><br>
+      <a class="btn wa" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/919905847357">Chat on WhatsApp</a></div>
+    <div class="glass"><h3>FAQs</h3>
+      <details><summary>How do I apply?</summary><p>Fill the admission form and save your Application ID.</p></details>
+      <details><summary>Is admission confirmed after submitting?</summary><p>No. The institute reviews each application and then contacts you.</p></details>
+      <details><summary>Can I choose multiple subjects?</summary><p>Yes, pick any subjects offered for your class.</p></details>
+      <details><summary>How do I check my status?</summary><p>Use the Student Portal with your Application ID.</p></details></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="logo" href="#home"><span class="mark">X</span> <span>XOLARA</span></a><p class="muted">Learn Smarter. Grow Faster. Achieve More.</p></div>
+    <div class="flinks"><a href="#courses">Courses</a><a href="#teachers">Teachers</a><a href="#admission">Admission</a><a href="#portal">Student Portal</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  </div>
+  <p class="copy">© 2026 XOLARA. All rights reserved.</p>
+</footer>
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="loginModal" class="modal hidden"><div class="glass box">
+  <h3>Admin Login</h3>
+  <input id="adminPass" type="password" placeholder="Password">
+  <p id="loginErr" class="err"></p>
+  <p class="note"> enter your password to login.</p>
+  <div class="actions"><button class="btn" id="loginGo">Login</button><button class="btn ghost" id="loginX">Cancel</button></div>
+</div></div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="dash" class="dash hidden">
+  <div class="wrap">
+    <div class="dhead"><h2>Admin Dashboard</h2><div><button class="btn small" id="csvBtn">Export CSV</button> <button class="btn small ghost" id="logout">Logout</button></div></div>
+    <div class="stats" id="dStats"></div>
+    <div class="inline"><input id="q" placeholder="Search name or application ID"><select id="fcls"><option value="">All classes</option></select></div>
+    <div class="tscroll"><table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <h3 style="margin-top:34px">Hero: Toppers and Logo</h3>
+    <form id="hForm" class="glass" style="margin-top:12px;display:grid;gap:12px">
+      <label>Topper names, one per line: Name | detail (example: Riya Kumari | Class 10 - 96%)<textarea id="hTop" rows="5" maxlength="1200"></textarea></label>
+      <label>Center logo or teacher photo (replaces the X; JPG, PNG or WebP, max 3 MB)<input id="hLogo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="chk"><input id="hMark" type="checkbox"> Also use this image as the header and footer logo</label>
+      <img id="hPrev" class="hidden" alt="Logo preview">
+      <p id="hMsg" class="note"></p>
+      <div class="actions"><button class="btn small" type="submit">Save Hero</button><button type="button" class="btn small ghost" id="hRemove">Remove logo</button></div>
+    </form>
+    <h3 style="margin-top:34px">Add New Student</h3>
+    <p class="note">Add a student directly without the online form. The student is saved as Approved and gets a login with the password you set. Fee is visible to admin only.</p>
+    <form id="nsForm" class="glass form" style="margin-top:12px">
+      <label>Student Name<input id="nName" maxlength="60"></label>
+      <label>Class<select id="nCls"></select></label>
+      <label>Fee (₹)<input id="nFee" inputmode="numeric" maxlength="7" placeholder="e.g. 1500"></label>
+      <label>Fee period<select id="nFeeType"><option>Monthly</option><option>Quarterly</option><option>Yearly</option><option>One-time</option></select></label>
+      <label>Father's Name (optional)<input id="nFather" maxlength="60"></label>
+      <label>Mobile Number (optional)<input id="nMob" inputmode="numeric" maxlength="10"></label>
+      <label class="full">Password for the student (min 6 characters)<input id="nPass" maxlength="40" autocomplete="off"></label>
+      <p id="nErr" class="err full"></p>
+      <button class="btn full" type="submit">Add Student and Create Login</button>
+      <div id="nOut" class="full hidden"></div>
+    </form>
+    <h3 style="margin-top:34px">Homework Logins</h3>
+    <p class="note">Create passwords for teachers and students. A student's class comes from their approved admission. Demo only: logins are stored in this browser, not on a server.</p>
+    <div class="two" style="margin-top:12px">
+      <form id="tchForm" class="glass" style="display:grid;gap:10px">
+        <b>New teacher login</b>
+        <input id="aTName" placeholder="Teacher name" maxlength="60">
+        <input id="aTPass" placeholder="Password (min 6 characters)" autocomplete="off">
+        <div id="aTCls" class="chips"></div>
+        <p id="aTErr" class="err"></p>
+        <button class="btn small" type="submit">Create teacher login</button>
+      </form>
+      <form id="stuForm" class="glass" style="display:grid;gap:10px">
+        <b>New student login (needs approved admission)</b>
+        <select id="aSApp"></select>
+        <p id="aSStat" class="note"></p>
+        <button type="button" class="btn small ghost hidden" id="aSApprove">Approve now</button>
+        <input id="aSPass" placeholder="Password (min 6 characters)" autocomplete="off">
+        <p class="note">The student logs in with only this password. Each password must be unique.</p>
+        <p id="aSErr" class="err"></p>
+        <button class="btn small" type="submit">Create student login</button>
+      </form>
+    </div>
+    <div class="tscroll"><table><thead><tr><th>Role</th><th>Name</th><th>Student ID</th><th>Class</th><th>Approval</th><th>Actions</th></tr></thead><tbody id="aRows"></tbody></table></div>
+    <h3 style="margin-top:34px">Edit Website Text</h3>
+    <form id="xForm" class="glass" style="margin-top:12px;display:grid;gap:12px">
+      <details><summary>Courses (subjects and description)</summary><div id="xCourses"></div></details>
+      <details><summary>Hero slider and testimonials</summary>
+        <label>Slider subjects (comma separated)<input id="xSlider"></label>
+        <label>Testimonials (one per line: text | name)<textarea id="xQuotes" rows="4"></textarea></label></details>
+      <div id="xText"></div>
+      <p id="xMsg" class="note"></p>
+      <div class="actions"><button class="btn" type="submit">Save All Changes</button><button type="button" class="btn ghost" id="xReset">Reset to Default</button></div>
+    </form>
+    <h3 style="margin-top:34px">Manage Teachers</h3>
+    <form id="tForm" class="glass form" style="margin-top:12px">
+      <label>Teacher Name<input id="tName" maxlength="60"></label>
+      <label>Subject<input id="tSubject" maxlength="60"></label>
+      <label class="full">Qualification / Information<textarea id="tInfo" rows="2" maxlength="300"></textarea></label>
+      <label class="full">Photo (JPG, PNG or WebP, max 3 MB)<input id="tPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <p id="tErr" class="err full"></p>
+      <button class="btn full" type="submit">Add Teacher</button>
+    </form>
+    <div id="tList" class="grid" style="margin-top:16px"></div>
+  </div>
+</div>
+<div id="detailModal" class="modal hidden"><div class="glass box"><div id="detailBody"></div><button class="btn" id="detailX">Close</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
