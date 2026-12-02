@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="img/icons/favicon.png">
+<link rel="apple-touch-icon" href="img/icons/icon-192.png">
+<title>XOLARA – Learn · Grow · Succeed</title>
+<meta name="description" content="XOLARA – classroom tuition and a special online batch for focused, confident learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#fff;--soft:#f4f7ff;--card:#fff;--text:#0f2557;--muted:#5d6b8a;--line:rgba(15,37,87,.1);--navy:#0f2557;--navy2:#081a40;--red:#d7152b;--blue:#1d4aa8;--tint:rgba(40,90,220,.09);--shadow:0 10px 30px rgba(15,37,87,.08);--red2:#c4122a;--fh:"Plus Jakarta Sans";--fb:"DM Sans";--logo:url(img/logo.jpg);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1530;--soft:#0d1b3d;--card:#101d40;--text:#eaf0ff;--muted:#a6b4d6;--line:rgba(255,255,255,.12);--tint:rgba(255,255,255,.08);--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0a1530;--soft:#0d1b3d;--card:#101d40;--text:#eaf0ff;--muted:#a6b4d6;--line:rgba(255,255,255,.12);--tint:rgba(255,255,255,.08);--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+body{font-family:var(--fb),"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.ln{font-family:var(--fh),"Plus Jakarta Sans","DM Sans",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+section{padding:84px 0}
+.soft{background:var(--soft)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:.76rem;padding:10px 18px;border-radius:99px;margin-bottom:18px;text-transform:uppercase}
+.badge b{color:var(--red)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge{color:#cfe0ff}}
+.head{text-align:center;max-width:680px;margin:0 auto 44px}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800}
+h2 em{font-style:normal;color:var(--red)}
+.head p{color:var(--muted);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--red),var(--red2));padding:15px 26px;border-radius:14px;box-shadow:0 10px 24px rgba(215,21,43,.28);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.navy{background:var(--navy);box-shadow:none}
+.btn.full{width:100%}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:12px 20px;max-width:1180px;margin:auto}
+.logo{display:flex;align-items:center;gap:12px}
+.mark{flex:none;width:54px;height:54px;border-radius:50%;background:#fff var(--logo) center/88% no-repeat;border:2px solid var(--line);box-shadow:0 4px 14px rgba(15,37,87,.2)}
+.lt{display:flex;flex-direction:column;line-height:1.15}
+.ln{font-weight:800;font-size:1.15rem}
+.tag{font-size:.6rem;letter-spacing:.2em;color:var(--muted);font-weight:700}
+nav{display:flex;gap:4px;margin:0 auto}
+nav a{padding:8px 13px;border-radius:99px;font-weight:600;font-size:.88rem;color:var(--muted);transition:background .2s}
+nav a:hover{background:var(--tint);color:var(--text)}
+.login{background:var(--tint);color:var(--text);font-weight:700;padding:12px 20px;border-radius:14px;border:0;cursor:pointer;font:inherit;font-weight:700}
+#burger{display:none;background:var(--card);border:1px solid var(--line);color:var(--text);width:50px;height:50px;border-radius:14px;font-size:1.5rem;cursor:pointer}
+@media(max-width:1000px){
+ #burger{display:block}.hd .login{margin-left:auto}
+ nav{display:none;position:absolute;top:100%;left:12px;right:12px;margin:8px 0 0;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+ nav.open{display:flex}nav a{padding:13px 14px;font-size:1rem;color:var(--text)}
+}
+.hero{padding:64px 0 50px;text-align:center;background:radial-gradient(500px 400px at 85% 0,rgba(40,90,220,.14),transparent 70%),radial-gradient(420px 380px at 5% 60%,rgba(215,21,43,.08),transparent 70%)}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;max-width:15ch;margin:0 auto}
+.hero h1 span{color:var(--red)}
+.hero .sub{max-width:56ch;margin:20px auto 0;color:var(--muted);font-size:1.1rem}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.checks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;margin:28px 0 34px}
+.checks li{font-weight:700;font-size:.95rem;color:var(--muted);display:flex;align-items:center;gap:9px}
+.checks li::before{content:"✓";display:grid;place-content:center;width:22px;height:22px;border-radius:50%;background:#1fa855;color:#fff;font-size:.75rem}
+.hcard{max-width:720px;margin:auto;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px;box-shadow:var(--shadow)}
+.hcard .pic{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:#f6e4d2}
+.hcard .info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:16px 20px;background:var(--tint);border-radius:18px;text-align:left}
+.hcard b{display:block;font-size:1.2rem}.hcard small{color:var(--muted)}
+.strip{background:var(--navy2);padding:34px 0;color:#fff}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.tile{display:flex;align-items:center;gap:14px}
+.ti{display:grid;place-content:center;flex:none;width:54px;height:54px;border-radius:16px;background:rgba(255,93,115,.16);font-size:1.5rem}
+.tile b{display:block}.tile small{color:#aebbe0}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.logobox{position:relative;background:var(--tint);border-radius:30px;padding:36px;display:grid;place-content:center;aspect-ratio:1/.9}
+.bigmark{width:min(300px,72vw);overflow:hidden;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:#fff;border:8px solid var(--navy);color:var(--navy);box-shadow:var(--shadow)}
+.bigmark b{display:block;font:800 4rem var(--fh),sans-serif;color:var(--red);line-height:1}
+.bigmark span{font-weight:800;letter-spacing:.14em}
+.est{position:absolute;right:-8px;bottom:-14px;background:var(--red);color:#fff;border-radius:14px;padding:12px 22px;text-align:center;box-shadow:0 12px 26px rgba(215,21,43,.35)}
+.est b{display:block;font-size:1.5rem;font-family:var(--fh),sans-serif}.est small{font-size:.65rem;letter-spacing:.12em;font-weight:700}
+.about h2{margin-bottom:18px}.about p{color:var(--muted);margin-bottom:14px}
+.pts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 28px}
+.pts li{font-weight:700;font-size:.92rem;display:flex;gap:9px;align-items:center}
+.pts li::before{content:"✓";display:grid;place-content:center;flex:none;width:18px;height:18px;border-radius:50%;background:#1fa855;color:#fff;font-size:.65rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.ic{width:60px;height:60px;border-radius:18px;display:grid;place-content:center;font-size:1.6rem;background:rgba(29,74,168,.12)}
+.ic.r{background:rgba(215,21,43,.1)}.ic.g{background:rgba(31,168,85,.13)}
+.card h3{font-size:1.3rem}.card p{color:var(--muted);font-size:.95rem}
+.card a.more{margin-top:auto;color:var(--red);font-weight:700;font-size:.9rem;padding-top:8px}
+.why .card{background:var(--soft);box-shadow:none;padding:24px}
+.why .ic{background:var(--card);width:50px;height:50px;font-size:1.3rem}
+.why h3{font-size:1.1rem}
+.fac{text-align:center;align-items:center;padding:24px 16px}.fac .ic{background:none;width:auto;height:auto}
+.fac h3{font-size:1.05rem}
+.online{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:90px 0}
+.og{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+.online .badge{background:rgba(255,255,255,.1);color:#fff}
+.online h2 em{color:#ff7a8a}
+.online p{color:#d3def8;margin:18px 0 22px}
+.online .pts li{color:#fff}
+.wcard{background:#fff;color:#0f2557;border-radius:28px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.wcard .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.wcard .pill{background:rgba(215,21,43,.1);color:var(--red);font-weight:800;font-size:.68rem;letter-spacing:.08em;padding:8px 14px;border-radius:99px}
+.wcard p{color:#5d6b8a;margin:10px 0 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;text-align:center}
+.num{width:68px;height:68px;border-radius:50%;margin:0 auto 18px;display:grid;place-content:center;background:var(--navy);color:#fff;font:800 1.3rem var(--fh),sans-serif}
+.num.r{background:var(--red)}
+.steps p{color:var(--muted);max-width:26ch;margin:8px auto 0;font-size:.95rem}
+.stu{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 30px;box-shadow:var(--shadow)}
+.stu .l{display:flex;align-items:center;gap:18px}.stu .ic{background:var(--tint)}
+.stu h3{font-size:1.4rem}.stu small{color:var(--muted)}
+.faq{max-width:860px;margin:auto;display:grid;gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 26px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"⌄";color:var(--red);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"⌃"}
+details p{color:var(--muted);margin-top:12px;font-size:.95rem}
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.cg h2{margin-bottom:16px}.cg>div>p{color:var(--muted)}
+.ci{display:flex;align-items:center;gap:16px;margin-top:20px}
+.ci .ic{width:52px;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:1.3rem}
+.ci b{display:block}.ci small{color:var(--muted)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:var(--shadow);display:grid;gap:16px}
+.form h3{font-size:1.6rem}.form>p{color:var(--muted);font-size:.92rem;margin-top:-8px}
+label{display:grid;gap:7px;font-weight:700;font-size:.88rem}
+input,select,textarea{font:inherit;font-weight:400;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(215,21,43,.14)}
+.err{color:#e5484d;font-size:.88rem;min-height:1.2em}
+footer{background:var(--navy2);color:#fff;padding:56px 0 20px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:34px}
+footer .tag,footer .fg p,.fb{color:rgba(255,255,255,.72)}
+footer .fg p{margin:16px 0;font-size:.92rem}
+footer h4{margin-bottom:14px;font-size:1.05rem}
+footer ul{list-style:none;display:grid;gap:11px;font-size:.92rem}
+footer li a::before{content:"› ";color:#ff5d73;font-weight:800}
+footer .mark{border-color:#fff}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.15);margin-top:34px;padding-top:18px;font-size:.88rem}
+.fb b{color:#fff}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:42;width:60px;height:60px;border-radius:50%;display:grid;place-content:center;background:#1fa855;color:#fff;border:4px solid #fff;font-size:1.6rem;box-shadow:0 12px 30px rgba(31,168,85,.45)}
+#up{position:fixed;right:24px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:41;width:44px;height:44px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#up.show{opacity:1;pointer-events:auto}
+dialog{margin:auto;border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--card);color:var(--text);max-width:min(420px,92vw)}
+dialog::backdrop{background:rgba(10,21,48,.55)}
+dialog p{color:var(--muted);margin:10px 0 20px}
+@media(max-width:860px){
+ section{padding:60px 0}
+ .about,.og,.cg{grid-template-columns:1fr;gap:40px}
+ .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+ .pts{grid-template-columns:1fr}
+ .acts .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.bigmark img{width:84%;display:block;margin:auto}
+body{overflow-x:clip}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.left{transform:translateX(-40px)}.reveal.right{transform:translateX(40px)}
+.reveal.in{opacity:1;transform:none}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--blue));transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+header.sc{box-shadow:0 8px 24px rgba(15,37,87,.12)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
+#login{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:var(--soft);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(30px + env(safe-area-inset-bottom,0px))}
+#login.show{display:block}
+.lw{max-width:520px;margin:auto}
+.ltop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:36px}
+.lback{font-weight:700;color:var(--muted);padding:10px 4px}
+.lrole{display:inline-flex;align-items:center;gap:10px;background:var(--card);color:var(--blue);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font:700 1rem var(--fb),sans-serif;cursor:pointer;box-shadow:var(--shadow)}
+.lcard{background:var(--card);border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(15,37,87,.14)}
+.lhead{background:radial-gradient(circle at 85% 40%,rgba(255,255,255,.08),transparent 45%),linear-gradient(135deg,#0f2f6b,#17498f);color:#fff;padding:34px 30px 30px}
+.lg-logo{display:block;width:84px;height:84px;border-radius:24px;border:0;margin-bottom:18px}
+.lhead h2{font-size:2.1rem;font-weight:800;letter-spacing:.01em}
+.lhead p{margin-top:8px;color:#d3def8;line-height:1.5}
+.lbody{padding:30px 30px 26px;display:grid;gap:10px}
+.lrole-tag{color:var(--red);font-weight:800;letter-spacing:.16em;font-size:.82rem}
+.lbody h3{font-size:2.2rem;font-weight:800;margin-top:-2px}
+.lsub{color:var(--muted);margin-bottom:10px}
+.lbody label{font-size:1.05rem;margin-top:6px}
+.fld{display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:0 18px;color:#8a97b4}
+.fld:focus-within{border-color:var(--red);box-shadow:0 0 0 4px rgba(215,21,43,.14)}
+.fld input{border:0;background:none;padding:20px 0;font-size:1.05rem;box-shadow:none!important}
+.fld input:focus{outline:none}
+.eye{background:none;border:0;color:#8a97b4;cursor:pointer;display:grid;place-content:center;padding:4px}
+.lmsg{color:#e5484d;font-size:.9rem;min-height:1.2em}
+.lmsg a{color:var(--blue);font-weight:700;text-decoration:underline}
+.lgo{border-radius:18px;padding:20px;font-size:1.15rem;background:linear-gradient(135deg,var(--red),var(--red2))}
+.linfo{margin-top:12px;display:flex;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--muted);font-size:.95rem}
+.linfo b{color:var(--blue);flex:none}
+.lfoot{margin-top:14px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+.lfoot b{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;font-size:.92rem;position:relative;z-index:55}
+.tb{max-width:1180px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tph{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff}
+.tph svg,.tsoc a{color:#ff5d73}
+.tsoc{display:flex;align-items:center;gap:20px}
+.tsoc a{display:grid;place-content:center;transition:transform .2s,color .2s}.tsoc a:hover{color:#fff;transform:translateY(-2px)}
+.hcard{position:relative}
+.fcard{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 14px 34px rgba(15,37,87,.16);text-align:left}
+.fi{display:grid;place-content:center;flex:none;width:46px;height:46px;border-radius:14px;background:var(--tint);font-size:1.3rem}
+.fcard b{display:block;font-size:.95rem}.fcard small{color:var(--muted);font-size:.8rem}
+.fc1{left:-10px;top:36px;animation:bob 4s ease-in-out infinite}
+.fc2{right:-10px;bottom:104px;animation:bob 4.6s -1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:860px){.acts .btn{padding:19px 26px;font-size:1.08rem;border-radius:16px}.fc2{display:none}}
+@media(max-width:480px){.hd{gap:10px;padding:10px 14px}.hd .tag{font-size:.52rem;letter-spacing:.14em}.mark{width:48px;height:48px}.login{padding:12px 15px}.tb{padding:12px 16px}}
+@media(max-width:400px){.hd .tag{display:none}}
+@media(prefers-reduced-motion:reduce){.fcard{animation:none!important}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:6px;margin-bottom:6px}
+.seg[hidden]{display:none}
+.seg button{border:0;background:none;color:var(--muted);font:700 1rem var(--fb),sans-serif;padding:14px;border-radius:12px;cursor:pointer;transition:background .2s}
+.seg button.on{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 6px 16px rgba(215,21,43,.28)}
+.mcard{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow);max-width:900px;margin:auto}
+.mph{display:grid;gap:14px;justify-items:center}
+.mph img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:24px;border:4px solid var(--tint);background:var(--soft)}
+.mtx h3{font-size:1.8rem}.mtx small{display:block;color:var(--red);font-weight:700;margin:6px 0 12px}.mtx p{color:var(--muted);white-space:pre-wrap;margin-bottom:18px}
+#mForm{display:grid;gap:12px;margin-top:18px}#mForm[hidden]{display:none}
+.btn.small{padding:11px 18px;font-size:.92rem;border-radius:12px}
+@media(max-width:700px){.mcard{grid-template-columns:1fr;gap:24px;padding:22px}}
+[hidden]{display:none!important}
+.admbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto 16px;background:rgba(31,168,85,.12);border:1px solid rgba(31,168,85,.4);border-radius:16px;padding:12px 18px;font-weight:700;font-size:.92rem}
+/* ===== admin editor (sirf admin ko dikhta hai) ===== */
+body:not(.editing) [data-xhide]{display:none!important}
+body.editing [data-xhide]{opacity:.35;outline:2px dashed #e5484d;outline-offset:-2px}
+body.editing{padding-bottom:84px}
+body.editing .reveal{opacity:1!important;transform:none!important;transition:none!important}
+body.editing .xedit{cursor:text}
+body.editing .xedit:hover{outline:1px dashed #2f7bff;outline-offset:2px}
+body.editing .xedit:focus{outline:2px solid #2f7bff;outline-offset:3px}
+body.editing input,body.editing select,body.editing textarea{pointer-events:none}
+body.editing .xsel,body.editing .xsel:hover,body.editing .xsel:focus{outline:3px solid #ff9f1a!important;outline-offset:3px}
+#xe,#xe *{box-sizing:border-box}
+#xe{font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf0ff}
+#xe button{font:inherit;cursor:pointer}
+#xe label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#cfdcff;margin:10px 0 0}
+#xe input,#xe select,#xe textarea{font:inherit;font-size:14px;font-weight:400;background:#14234d;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;width:100%}
+#xe input,#xe select,#xe textarea{pointer-events:auto}
+#xe input[type=color]{width:42px;height:34px;padding:2px;border-radius:8px;cursor:pointer}
+#xe input[type=checkbox]{width:20px;height:20px;padding:0}
+#xe input:focus,#xe select:focus,#xe textarea:focus{outline:none;border-color:#ff9f1a;box-shadow:none}
+.xefab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:130;background:#0f2557;color:#fff;border:2px solid #fff;border-radius:99px;padding:12px 18px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#xe.hasbar .xefab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.xpanel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:140;background:#0b1633;overflow:auto;padding:16px 16px 40px;box-shadow:-12px 0 40px rgba(0,0,0,.45)}
+.xh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;margin-bottom:6px}
+.xs{font-size:12.5px;color:#9fb2e0;margin:4px 0}
+.xmode{display:flex!important;grid-template-columns:none;align-items:center;gap:12px!important;background:#14234d;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;font-size:15px!important;color:#fff!important}
+.xg{border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:6px}
+#xe .xgh{width:100%;text-align:left;background:none;border:0;color:#fff;font-weight:700;font-size:15px;padding:10px 0;display:flex;justify-content:space-between}
+.xgb{display:none;padding-bottom:6px}
+.xg.open .xgb{display:block}
+.xg.open .xgh span:last-child{transform:rotate(180deg)}
+#xe .xbtn{background:#1d4aa8;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;margin-top:10px}
+#xe .xbtn.red{background:#c4122a}
+#xe .xbtn.ghost{background:#1b2d63}
+#xe .xbtn.full{width:100%}
+.xrow{display:flex;gap:8px;flex-wrap:wrap}
+.xcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xbar{position:fixed;left:0;right:0;bottom:0;z-index:135;background:#0b1633;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.xbar button{background:#1b2d63;color:#fff;border:0;border-radius:9px;padding:9px 11px;font-weight:700;flex:none}
+.xbar button.danger{background:#a3182b}
+#xe .xbar label{display:inline-flex;align-items:center;gap:5px;margin:0;flex:none;color:#fff}
+.xbar .xl{flex:none;color:#ffb85c;font-weight:700;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.xbar .xsep{flex:none;width:1px;height:24px;background:rgba(255,255,255,.2)}
+.xtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:160;background:#111a33;color:#fff;border:1px solid rgba(255,255,255,.25);padding:10px 16px;border-radius:12px;max-width:90vw;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.xmodal{position:fixed;inset:0;z-index:170;background:rgba(5,10,25,.62);display:grid;place-content:center;padding:16px}
+.xbox{background:#0f1c40;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;width:min(460px,92vw);display:grid;gap:4px;color:#eaf0ff}
+.xbox h4{font-size:18px;margin-bottom:4px;color:#fff}
+.xbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.xbtns button{background:#1b2d63;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.xbtns button.pri{background:#d7152b}
+
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="topbar"><div class="tb">
+  <a class="tph" href="tel:+919905847357"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+91 99058 47357</span></a>
+  <div class="tsoc"><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.800c0-.8.2-1.300 1.400-1.300H17V2.200C16.700 2.100 15.700 2 14.600 2 12.200 2 10.500 3.500 10.500 6.200v2.300H8V12h2.500v10H14V12h2.600l.4-3.500z"/></svg></a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.200"/><path d="M17.500 6.500h.01"/></svg></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M22.500 6.600a2.600 2.600 0 0 0-1.800-1.800C19.100 4.400 12 4.400 12 4.400s-7.100 0-8.700.4A2.600 2.600 0 0 0 1.500 6.600C1.100 8.200 1.100 12 1.100 12s0 3.800.4 5.400a2.600 2.600 0 0 0 1.800 1.800c1.600.4 8.700.4 8.700.4s7.100 0 8.700-.4a2.600 2.600 0 0 0 1.800-1.800c.4-1.600.4-5.400.4-5.400s0-3.800-.4-5.400zM9.800 15.200V8.800l5.600 3.200z"/></svg></a></div>
+</div></div>
+<header><div class="hd">
+  <a class="logo" href="#home" aria-label="XOLARA home"><span class="mark" role="img" aria-label="XOLARA"></span><span class="lt"><span class="ln">XOLARA</span><small class="tag">LEARN · GROW · SUCCEED</small></span></a>
+  <nav id="nav"><a href="#home">Home</a><a href="#about">About Us</a><a href="#classes">Our Classes</a><a href="#homework">Online Homework</a><a href="#facilities">Facilities</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <button class="login openLogin" type="button">👤 Login</button>
+  <button id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section id="home" class="hero"><div class="wrap">
+  <p class="badge"><b>★</b> Welcome to XOLARA</p>
+  <h1>Education Is The Key To <span>Your Success.</span></h1>
+  <p class="sub">Every student has the potential to achieve great things. At XOLARA we believe in learning with confidence, building strong concepts and growing towards a brighter future. Join us for classroom tuition and Online Homework.</p>
+  <div class="acts"><a class="btn" href="#contact">🎓 Enquire For Admission</a><a class="btn ghost" href="#homework">💻 Explore Online Homework</a></div>
+  <ul class="checks"><li>Classroom Learning</li><li>Online Learning</li><li>Student Support</li></ul>
+  <div class="hcard"><div class="fcard fc1"><span class="fi">📖</span><div><b>Quality Learning</b><small>Learn with confidence</small></div></div><div class="fcard fc2"><span class="fi">💻</span><div><b>Online Homework</b><small>Learn from anywhere</small></div></div><div class="pic"><img alt="XOLARA classroom" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%" src="img/classroom.jpg"></div><div class="info"><div><b>XOLARA</b><small>Smart Coaching · Learn · Grow · Succeed</small></div><span style="font-size:2rem">📖</span></div></div>
+</div></section>
+
+<div class="strip"><div class="wrap sg">
+  <div class="tile"><span class="ti">🏫</span><div><b>Classroom Tuition</b><small>Focused Learning</small></div></div>
+  <div class="tile"><span class="ti">💻</span><div><b>Online Homework</b><small>Learn Anywhere</small></div></div>
+  <div class="tile"><span class="ti">📘</span><div><b>Study &amp; Practice</b><small>Regular Preparation</small></div></div>
+  <div class="tile"><span class="ti">🙋</span><div><b>Student Support</b><small>Learning Guidance</small></div></div>
+</div></div>
+
+<section id="about"><div class="wrap about">
+  <div class="logobox"><div class="bigmark"><img alt="Safora Solutions" src="img/safora-logo.jpg"></div><div class="est"><b>2022</b><small>ESTABLISHED</small></div></div>
+  <div>
+    <p class="badge">📖 About XOLARA</p>
+    <h2>Building Knowledge. <em>Creating Bright Futures.</em></h2>
+    <p>XOLARA is committed to making learning meaningful, engaging and accessible. We believe that education is not just about marks, but also about understanding, confidence and personal growth.</p>
+    <p>Our aim is to provide students with a positive learning environment where they can strengthen their concepts, improve their knowledge and develop a regular study habit.</p>
+    <ul class="pts"><li>Concept-Based Learning</li><li>Regular Practice</li><li>Learning Guidance</li><li>Online Learning Option</li></ul>
+    <a class="btn" href="#contact">Know More About Us →</a>
+  </div>
+</div></section>
+
+<section id="classes" class="soft"><div class="wrap">
+  <div class="head"><p class="badge">📕 Our Learning Programs</p><h2>Explore Our <em>Learning Options</em></h2><p>Choose the learning mode that suits you. Contact us for available classes, subjects, batch timings and admission details.</p></div>
+  <div class="g3">
+    <article class="card"><div class="ic">🏫</div><h3>Classroom Tuition</h3><p>Learn in a focused classroom environment. Build your understanding through guided learning, practice and regular study.</p><a class="more" href="#contact">Enquire Now →</a></article>
+    <article class="card"><div class="ic r">💻</div><h3>Online Homework</h3><p>Get your homework online and keep practising from anywhere. Contact us to know how it works.</p><a class="more" href="#homework">Explore Online Homework →</a></article>
+    <article class="card"><div class="ic g">✏️</div><h3>Practice &amp; Revision</h3><p>Develop better learning habits through regular practice, revision and systematic preparation.</p><a class="more" href="#contact">Get Details →</a></article>
+  </div>
+</div></section>
+
+<section id="homework" class="online"><div class="wrap og">
+  <div>
+    <p class="badge">📝 Online Homework</p>
+    <h2>Homework Made Easy. <em>Anytime, Anywhere.</em></h2>
+    <p>Introducing Online Homework by XOLARA. Get your homework online, practise at home and stay on track with your studies. Contact us to know more about how it works for your class.</p>
+    <ul class="pts"><li>Homework Online</li><li>Learn From Anywhere</li><li>Regular Practice</li><li>Teacher Guidance</li></ul>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/919905847357?text=Hello%20XOLARA%2C%20I%20want%20details%20about%20Online%20Homework.">💬 Enquire For Online Homework</a>
+  </div>
+  <div class="wcard"><div class="top"><div class="ic r">📝</div><span class="pill">ONLINE</span></div>
+    <h3 style="font-size:1.7rem">Online Homework</h3>
+    <p>Your practice can continue beyond the classroom. Get in touch with our team to understand how online homework works.</p>
+    <a class="btn full" href="#contact">Get Details →</a></div>
+</div></section>
+
+<section><div class="wrap why">
+  <div class="head"><p class="badge">🏅 Why Choose Us</p><h2>Learning That <em>Makes A Difference</em></h2><p>We focus on creating a positive learning experience that helps students move forward with confidence.</p></div>
+  <div class="g3">
+    <div class="card"><div class="ic">💡</div><h3>Concept Clarity</h3><p>Focus on understanding concepts and developing a strong foundation.</p></div>
+    <div class="card"><div class="ic">📖</div><h3>Regular Learning</h3><p>Encourage consistency and systematic learning habits.</p></div>
+    <div class="card"><div class="ic">✅</div><h3>Practice &amp; Revision</h3><p>Improve understanding through practice and regular revision.</p></div>
+    <div class="card"><div class="ic">🙋</div><h3>Student Focus</h3><p>Encourage students to participate, ask questions and learn actively.</p></div>
+    <div class="card"><div class="ic">💻</div><h3>Online Learning</h3><p>Homework and practice available online through Online Homework.</p></div>
+    <div class="card"><div class="ic">🤝</div><h3>Learning Support</h3><p>Get assistance and guidance throughout your learning journey.</p></div>
+  </div>
+</div></section>
+
+<section id="facilities" class="soft"><div class="wrap">
+  <div class="head"><p class="badge"><b>★</b> Learning Experience</p><h2>Everything For Better <em>Learning</em></h2><p>A learning environment designed to encourage understanding, practice and improvement.</p></div>
+  <div class="g4">
+    <div class="card fac"><div class="ic">📘</div><h3>Study Material</h3><p>Learning resources and study support.</p></div>
+    <div class="card fac"><div class="ic">✏️</div><h3>Practice Work</h3><p>Practice to improve understanding.</p></div>
+    <div class="card fac"><div class="ic">🔄</div><h3>Revision</h3><p>Strengthen learning through revision.</p></div>
+    <div class="card fac"><div class="ic">💬</div><h3>Student Support</h3><p>Get assistance with learning queries.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><p class="badge">📋 Admission Process</p><h2>Start Your Journey In <em>3 Simple Steps</em></h2><p>Joining XOLARA is simple. Contact us and get information about admissions.</p></div>
+  <div class="steps">
+    <div><div class="num">01</div><h3>Make An Enquiry</h3><p>Call or WhatsApp us to share your learning requirements.</p></div>
+    <div><div class="num r">02</div><h3>Get Information</h3><p>Know about available batches, subjects and timings.</p></div>
+    <div><div class="num">03</div><h3>Begin Learning</h3><p>Complete the admission process and begin your learning journey.</p></div>
+  </div>
+</div></section>
+
+<section class="soft" style="padding:60px 0"><div class="wrap"><div class="stu">
+  <div class="l"><div class="ic">🎓</div><div><h3>Already A XOLARA Student?</h3><small>Access your student portal through our online ERP system.</small></div></div>
+  <button class="btn navy openLogin" type="button">Student Login ↗</button>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><p class="badge"><b>?</b> Frequently Asked Questions</p><h2>Have Questions? <em>We Have Answers.</em></h2><p>Here are some common questions about XOLARA and our learning programs.</p></div>
+  <div class="faq">
+    <details open><summary>What is XOLARA?</summary><p>XOLARA is an educational tuition institute. We aim to provide a positive and supportive learning environment.</p></details>
+    <details><summary>What is Online Homework?</summary><p>Online Homework lets students get and practise their homework online, from anywhere. Contact us to know how it works for your class.</p></details>
+    <details><summary>How can I take admission?</summary><p>Fill the enquiry form below or call or WhatsApp us. Our team will share the available batches, timings and the admission process.</p></details>
+    <details><summary>How can existing students log in?</summary><p>Tap the Login button at the top of the page and sign in to the student portal.</p></details>
+    <details><summary>Where is XOLARA located?</summary><p>Please contact us on WhatsApp or call +91 99058 47357 for the address and directions.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" class="soft"><div class="wrap cg">
+  <div>
+    <p class="badge">🎧 Get In Touch</p>
+    <h2>Let’s Start Your <em>Learning Journey.</em></h2>
+    <p>Have questions about admission, classroom tuition or Online Homework? Contact XOLARA today. We will be happy to assist you.</p>
+    <a class="ci" href="tel:+919905847357"><span class="ic">📞</span><span><b>Call Us</b><small>+91 99058 47357</small></span></a>
+    <a class="ci" target="_blank" rel="noopener" href="https://wa.me/919905847357"><span class="ic">💬</span><span><b>WhatsApp</b><small>Chat With Us</small></span></a>
+    <div class="ci"><span class="ic">📍</span><span><b>Our Location</b><small>Add your address here</small></span></div>
+  </div>
+  <form class="form" id="enq" novalidate>
+    <h3>Admission Enquiry</h3><p>Fill in your details and connect with us directly on WhatsApp.</p>
+    <label><span>Student Name *</span><input id="n" placeholder="Enter student name" maxlength="60"></label>
+    <label><span>Mobile Number *</span><input id="m" inputmode="numeric" maxlength="10" placeholder="Enter mobile number"></label>
+    <label><span>Interested In *</span><select id="i"><option value="">Select Learning Option</option><option>Classroom Tuition</option><option>Online Homework</option><option>Practice &amp; Revision</option></select></label>
+    <label><span>Your Message</span><textarea id="t" rows="3" maxlength="300" placeholder="Write your query here…"></textarea></label>
+    <p class="err" id="e" role="alert"></p>
+    <button class="btn full" type="submit">💬 Submit Enquiry On WhatsApp</button>
+  </form>
+</div></section>
+<section id="master"><div class="wrap">
+  <div class="head"><p class="badge">👨‍🏫 Our Master</p><h2>Meet The <em>Master</em></h2><p>The mentor behind XOLARA.</p></div>
+  <div class="admbar adm-only" hidden><span>🛠 Admin mode ON — poori website edit karne ke liye neeche left wala “🛠 Edit Site” button dabao.</span><button class="btn ghost small" id="admOut" type="button">Logout</button></div>
+  <div class="mcard">
+    <div class="mph"><img id="mImg" alt="Master photo"><button class="btn small adm-only" hidden id="mAdd" type="button">📷 Add / Change Photo</button><input id="mFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><p class="err" id="mErr" role="alert"></p></div>
+    <div class="mtx">
+      <h3 id="mName">Master’s Name</h3><small id="mRole">Qualification / Experience</small>
+      <p id="mBio">Write about the master here: qualification, experience and teaching approach.</p>
+      <button class="btn ghost small adm-only" hidden id="mEdit" type="button">✏️ Edit Details</button>
+      <form id="mForm" hidden>
+        <label><span>Name</span><input id="fName" maxlength="60"></label>
+        <label><span>Qualification / Experience</span><input id="fRole" maxlength="100" placeholder="e.g. M.Sc., B.Ed. · 10 years experience"></label>
+        <label><span>About the master (write here)</span><textarea id="fBio" rows="4" maxlength="600"></textarea></label>
+        <div class="acts" style="margin:0"><button class="btn small" type="submit">Save</button><button class="btn ghost small" id="fCancel" type="button">Cancel</button><button class="btn ghost small" id="fDel" type="button">Remove photo</button></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#home"><span class="mark" role="img" aria-label="XOLARA"></span><span class="lt"><span class="ln">XOLARA</span><small class="tag">LEARN · GROW · SUCCEED</small></span></a>
+      <p>XOLARA – our mission is to encourage meaningful learning, build confidence and help students move towards a brighter future.</p></div>
+    <div><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#classes">Our Classes</a></li><li><a href="#homework">Online Homework</a></li><li><a href="#master">Our Master</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+    <div><h4>Learning</h4><ul><li><a href="#classes">Classroom Tuition</a></li><li><a href="#homework">Online Homework</a></li><li><a href="#facilities">Learning Features</a></li><li><a href="#faq">Admission Process</a></li><li><a href="#" class="openLogin">Student Login</a></li></ul></div>
+    <div><h4>Contact Information</h4><ul><li>📍 Add your address here</li><li><a href="tel:+919905847357">📞 +91 99058 47357</a></li><li><a target="_blank" rel="noopener" href="https://wa.me/919905847357">💬 WhatsApp Enquiry</a></li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 XOLARA. All Rights Reserved.</span><span>Designed &amp; Developed by <b>Safora Solutions</b></span></div>
+</div></footer>
+
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/919905847357" aria-label="Chat on WhatsApp">💬</a>
+<button id="up" aria-label="Back to top">↑</button>
+
+<div id="login" aria-label="Login">
+ <div class="lw">
+  <div class="ltop"><a class="lback" href="#home">← Website</a><button class="lrole" id="roleBtn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="9" cy="8" r="4"/><path d="M1.500 20c0-4 3.200-6.500 7.500-6.500 1.500 0 2.800.3 3.800.9L13 20z"/><circle cx="18" cy="17" r="3.800" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="roleTxt">Admin / Teacher</span></button></div>
+  <div class="lcard">
+   <div class="lhead"><span class="mark lg-logo" role="img" aria-label="XOLARA"></span><h2>XOLARA</h2><p>Smart Coaching Portal<br>Simple. Secure. Connected.</p></div>
+   <form class="lbody" id="lf" novalidate>
+    <small class="lrole-tag" id="roleTag">STUDENT PORTAL</small>
+    <h3>Welcome Back</h3><p class="lsub">Login to access your account.</p>
+    <div class="seg" id="seg" hidden><button type="button" data-r="teacher" class="on" aria-pressed="true">👩‍🏫 Teacher</button><button type="button" data-r="admin" aria-pressed="false">🛠 Admin</button></div>
+    <label for="lu">Username</label>
+    <div class="fld"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7z"/></svg><input id="lu" autocomplete="username" placeholder="Enter your username"></div>
+    <label for="lp">Password</label>
+    <div class="fld"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="4" y="10" width="16" height="11" rx="2.500"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.400"/></svg><input id="lp" type="password" autocomplete="current-password" placeholder="Enter your password"><button type="button" id="eye" class="eye" aria-label="Show password"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 5C6.500 5 2.500 9.500 1.500 12c1 2.500 5 7 10.500 7s9.500-4.500 10.500-7C21.500 9.500 17.500 5 12 5z"/><circle cx="12" cy="12" r="3.500" fill="var(--card)"/></svg></button></div>
+    <p class="lmsg" id="lm" role="alert"></p>
+    <button class="btn full lgo" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg> Login to Portal</button>
+    <div class="linfo"><b>ⓘ</b> <span id="roleInfo">Use the username and password provided by XOLARA to access the Student / Parent Portal.</span></div>
+    <div class="lfoot"><span>© 2026 XOLARA</span><span>Designed &amp; Developed by <b>Safora Solutions</b></span></div>
+   </form>
+  </div>
+ </div>
+</div>
+<script src="content.js"></script>
+<script>
+/* Admin ke edit kiye hue content ko page script se pehle lagata hai (draft > content.js > original) */
+(function(){
+var DK="xol_draft",R={topbar:".topbar",header:"header",main:"main",footer:"footer",wa:"a.wa",login:"#login"};
+window.XOL_FONTS={h:["Plus Jakarta Sans","Poppins","Montserrat","Playfair Display","Outfit","Manrope","Nunito"],b:["DM Sans","Inter","Nunito","Poppins","Manrope"]};
+window.XOL_CFG={phone:"919905847357",phoneDisp:"+91 99058 47357"};
+window.xolFont=function(n){if(!n||(XOL_FONTS.h.indexOf(n)<0&&XOL_FONTS.b.indexOf(n)<0))return;var id="xf-"+n.replace(/\W/g,"");if(document.getElementById(id))return;var l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+n.replace(/ /g,"+")+":wght@400;500;600;700;800&display=swap";document.head.appendChild(l)};
+var S=null,src="original";
+try{var d=localStorage.getItem(DK);if(d){S=JSON.parse(d);src="draft"}}catch(e){S=null}
+if(!S&&window.XOL_SITE&&window.XOL_SITE.html){S=window.XOL_SITE;src="published"}
+window.XOL_SRC=src;window.XOL_STATE=S||{};
+if(!S)return;
+function clean(html){
+ var t=document.createElement("template");t.innerHTML=String(html);
+ t.content.querySelectorAll("script,iframe,object,embed,link,meta,style,base").forEach(function(n){n.remove()});
+ t.content.querySelectorAll("*").forEach(function(n){
+  Array.prototype.slice.call(n.attributes).forEach(function(a){
+   var k=a.name.toLowerCase(),v=a.value;
+   if(k.indexOf("on")===0||k==="srcdoc"||k==="formaction")n.removeAttribute(a.name);
+   else if((k==="href"||k==="src"||k==="xlink:href"||k==="action")&&/^\s*(javascript|vbscript):/i.test(v))n.removeAttribute(a.name);
+   else if(k==="src"&&/^\s*data:/i.test(v)&&!/^\s*data:image\/(png|jpe?g|webp|gif|svg\+xml)/i.test(v))n.removeAttribute(a.name);
+  });
+  var st=n.getAttribute("style");
+  if(st){var o=n.style,keep=[];
+   for(var i=0;i<o.length;i++){var p=o[i],v2=o.getPropertyValue(p);if(p==="position"||/url\(|expression|javascript:|@import|behavior|binding/i.test(v2))continue;keep.push(p+":"+v2)}
+   if(keep.length)n.setAttribute("style",keep.join(";"));else n.removeAttribute("style")}
+ });
+ return t.innerHTML}
+window.xolClean=clean;
+try{
+ var H=S.html||{};
+ for(var k in R){if(typeof H[k]!=="string")continue;var o=document.querySelector(R[k]);if(!o)continue;var t=document.createElement("template");t.innerHTML=clean(H[k]);var n=t.content.firstElementChild;if(n)o.replaceWith(n)}
+ var T=S.theme||{},r=document.documentElement,V=T.vars||{};
+ for(var key in V){if(/^--[a-z0-9-]+$/.test(key)&&/^#[0-9a-f]{3,8}$/i.test(V[key]))r.style.setProperty(key,V[key])}
+ if(T.logo&&/^data:image\/(png|jpe?g|webp|gif)/i.test(T.logo))r.style.setProperty("--logo",'url("'+T.logo+'")');
+ if(T.fh&&XOL_FONTS.h.indexOf(T.fh)>=0){xolFont(T.fh);r.style.setProperty("--fh",'"'+T.fh+'"')}
+ if(T.fb&&XOL_FONTS.b.indexOf(T.fb)>=0){xolFont(T.fb);r.style.setProperty("--fb",'"'+T.fb+'"')}
+ if(S.title)document.title=String(S.title).slice(0,200);
+ if(S.desc){var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",String(S.desc).slice(0,400))}
+ if(S.cfg&&/^\d{8,15}$/.test(S.cfg.phone)){XOL_CFG.phone=S.cfg.phone;XOL_CFG.phoneDisp=String(S.cfg.phoneDisp||"").slice(0,30)}
+}catch(e){console.error("XOLARA content load failed",e)}
+})();
+
+</script>
+<script>
+const $=s=>document.querySelector(s),nav=$("#nav"),bg=$("#burger");
+bg.onclick=()=>{const o=nav.classList.toggle("open");bg.textContent=o?"✕":"☰";bg.setAttribute("aria-expanded",o)};
+nav.onclick=e=>{if(e.target.tagName==="A"){nav.classList.remove("open");bg.textContent="☰"}};
+const up=$("#up");addEventListener("scroll",()=>up.classList.toggle("show",scrollY>500),{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+$("#enq").onsubmit=e=>{e.preventDefault();
+ const n=$("#n").value.trim(),m=$("#m").value.trim(),i=$("#i").value,t=$("#t").value.trim(),er=$("#e");
+ if(!n)return er.textContent="Please enter the student name.";
+ if(!/^[6-9]\d{9}$/.test(m))return er.textContent="Mobile number must be 10 digits.";
+ if(!i)return er.textContent="Please select a learning option.";
+ er.textContent="";
+ const msg="Hello XOLARA,\nStudent: "+n+"\nMobile: "+m+"\nInterested in: "+i+(t?"\nMessage: "+t:"");
+ window.open("https://wa.me/"+XOL_CFG.phone+"?text="+encodeURIComponent(msg),"_blank","noopener");
+};
+const rv=document.querySelectorAll(".head,.card,.tile,.about>*,.og>*,.cg>*,.steps>div,details,.stu,.hcard,.checks,.mcard");
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.classList.remove("reveal","in","left","right");t.style.transitionDelay=""},1300)}),{threshold:.15});
+rv.forEach(el=>{const i=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(i%4)*90+"ms";el.classList.add("reveal");if(el.parentElement.matches(".about,.og,.cg"))el.classList.add(i===0?"left":"right");io.observe(el)});
+const pr=$("#prog"),hd=document.querySelector("header");
+addEventListener("scroll",()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform="scaleX("+(h>0?scrollY/h:0)+")";hd.classList.toggle("sc",scrollY>10)},{passive:true});
+const L=$("#login");
+function route(){const on=location.hash==="#login";L.classList.toggle("show",on);document.body.style.overflow=on?"hidden":"";if(on)L.scrollTop=0}
+addEventListener("hashchange",route);route();
+document.addEventListener("click",e=>{if(e.target.closest(".openLogin")){e.preventDefault();nav.classList.remove("open");bg.textContent="☰";location.hash="login"}});
+let adm=false,rl="teacher";
+function paint(){const a=rl==="admin";
+ $("#roleTxt").textContent=adm?"Student":"Admin / Teacher";$("#seg").hidden=!adm;
+ $("#roleTag").textContent=adm?(a?"ADMIN PORTAL":"TEACHER PORTAL"):"STUDENT PORTAL";
+ $("#roleInfo").textContent="Use the username and password provided by XOLARA to access the "+(adm?(a?"Admin":"Teacher"):"Student / Parent")+" Portal.";
+ document.querySelectorAll("#seg button").forEach(b=>{const on=b.dataset.r===rl;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("#lm").textContent=""}
+$("#roleBtn").onclick=()=>{adm=!adm;paint()};
+$("#seg").onclick=e=>{const b=e.target.closest("button");if(b){rl=b.dataset.r;paint()}};
+$("#eye").onclick=()=>{const i=$("#lp");i.type=i.type==="password"?"text":"password"};
+const AH="03e606939fb9f79a6212aa793f5b943b477ba53d673ddae86b6a7d08bf7fda35";
+const isAdm=()=>{try{return sessionStorage.getItem("xol_admin")==="1"}catch(e){return false}};
+function setAdmin(on){document.querySelectorAll(".adm-only").forEach(x=>x.hidden=!on);if(!on)$("#mForm").hidden=true;try{on?sessionStorage.setItem("xol_admin","1"):sessionStorage.removeItem("xol_admin")}catch(e){}if(window.xeAdmin)window.xeAdmin(on)}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("#admOut").onclick=()=>setAdmin(false);
+setAdmin(isAdm());
+let tries=0,lock=0;
+$("#lf").onsubmit=async e=>{e.preventDefault();const m=$("#lm"),u=$("#lu").value.trim().toLowerCase(),p=$("#lp").value;
+ if(!u||!p){m.textContent="Please enter your username and password.";return}
+ if(Date.now()<lock){m.textContent="Too many wrong attempts. Wait 30 seconds and try again.";return}
+ if(adm&&rl==="admin"){
+  if(!(window.crypto&&crypto.subtle)){m.textContent="Admin login needs a secure (https) page.";return}
+  if(await sha("xolara|"+u+"|"+p)===AH){tries=0;setAdmin(true);$("#lp").value="";m.textContent="";location.hash="home";return}
+  if(++tries>=5){tries=0;lock=Date.now()+30000}
+  m.textContent="Wrong username or password.";return}
+ m.innerHTML="The "+(adm?"Teacher":"Student")+' portal is not connected yet, so login is not available. Please contact XOLARA on <a target="_blank" rel="noopener" href="https://wa.me/'+XOL_CFG.phone+'">WhatsApp</a>.'};
+const MK="xol_master",AV="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#26346b"/><circle cx="50" cy="38" r="18" fill="#c9d8ff"/><path d="M14 100c2-26 20-38 36-38s34 12 36 38z" fill="#c9d8ff"/></svg>');
+let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
+const mi=$("#mImg");mi.onerror=()=>{if(!mi.src.startsWith("data:"))mi.src=AV};
+function mPaint(){mi.src=M.photo||mi.dataset.pub||"img/master.jpg";if(M.name)$("#mName").textContent=M.name;if(M.role)$("#mRole").textContent=M.role;if(M.bio)$("#mBio").textContent=M.bio}
+function mSave(){try{localStorage.setItem(MK,JSON.stringify(M));return true}catch(e){$("#mErr").textContent="Could not save on this device.";return false}}
+function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.onerror=()=>cb(null);im.src=r.result};r.onerror=()=>cb(null);r.readAsDataURL(f)}
+$("#mAdd").onclick=()=>isAdm()&&$("#mFile").click();
+$("#mFile").onchange=e=>{const f=e.target.files[0],er=$("#mErr");er.textContent="";if(!f||!isAdm())return;
+ if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>3*1024*1024){er.textContent="Photo must be JPG, PNG or WebP under 3 MB.";return}
+ shrink(f,d=>{if(!d){er.textContent="Could not read this photo.";return}M.photo=d;if(mSave())mPaint()});e.target.value=""};
+$("#mEdit").onclick=()=>{if(!isAdm())return;$("#fName").value=M.name||"";$("#fRole").value=M.role||"";$("#fBio").value=M.bio||"";$("#mForm").hidden=false};
+$("#fCancel").onclick=()=>{$("#mForm").hidden=true};
+$("#fDel").onclick=()=>{if(!isAdm())return;delete M.photo;delete mi.dataset.pub;mSave();mPaint()};
+$("#mForm").onsubmit=e=>{e.preventDefault();if(!isAdm())return;M.name=$("#fName").value.trim();M.role=$("#fRole").value.trim();M.bio=$("#fBio").value.trim();if(mSave()){mPaint();$("#mForm").hidden=true}};
+mPaint();
+/* ===== ADMIN: POORI WEBSITE EDITOR ===== */
+(function(){
+const DK="xol_draft",ROOTS={topbar:".topbar",header:"header",main:"main",footer:"footer",wa:"a.wa",login:"#login"};
+const FONTS=window.XOL_FONTS,cfg=window.XOL_CFG,state=window.XOL_STATE||{};
+const theme=state.theme||{};theme.vars=theme.vars||{};theme.fh=theme.fh||"";theme.fb=theme.fb||"";theme.logo=theme.logo||"";
+const rootEl=document.documentElement;
+const BLOCK="img,.mark,.ic,.ti,.fi,.num,.card,.tile,details,.fcard,.ci,.steps>div,li,.btn,button,nav a,.tsoc a,label,.fld,.stu,.est,.hcard,.wcard,.mcard,.bigmark,.pic,.badge,.head,h1,h2,h3,h4,p,small,b,a,.g3,.g4,.steps,.faq,.pts,.checks,.acts,.sg,section,.strip,footer,header,.topbar,.logo";
+const ANCH=new Set(["home","about","classes","homework","facilities","faq"]);
+const NOEDIT="#roleTxt,#roleTag,#roleInfo,#lm,#mErr,#e,.lmsg,.err";
+const INL=new Set(["B","EM","I","U","STRONG","SPAN","BR","FONT","SMALL","A"]);
+const COLS=[["--red","Accent (buttons, highlights)","#d7152b"],["--blue","Blue (tags, links)","#1d4aa8"],["--navy","Dark blue (top bar, buttons)","#0f2557"],["--navy2","Darker blue (strip, footer)","#081a40"]];
+let editing=false,sel=null,range=null,saveT=0,dirty=false,built=false,imgCb=null,imgMax=1400,xe,panel,bar,fab,fileIn,impIn,detOpen=[];
+const q=(s,r)=>(r||document).querySelector(s);
+
+/* ---------- small helpers ---------- */
+function toast(t){let o=q(".xtoast",xe);if(o)o.remove();o=document.createElement("div");o.className="xtoast";o.textContent=t;xe.append(o);setTimeout(()=>o.remove(),3800)}
+function ask(title,fields,ok){return new Promise(res=>{
+ const m=document.createElement("div");m.className="xmodal";const b=document.createElement("div");b.className="xbox";
+ const h=document.createElement("h4");h.textContent=title;b.append(h);
+ const ins=fields.map(f=>{const l=document.createElement("label");l.textContent=f.label;const i=document.createElement(f.multi?"textarea":"input");if(f.multi)i.rows=6;i.value=f.value||"";if(f.ph)i.placeholder=f.ph;l.append(i);b.append(l);return i});
+ const r=document.createElement("div");r.className="xbtns";const no=document.createElement("button");no.type="button";no.textContent="Cancel";const yes=document.createElement("button");yes.type="button";yes.textContent=ok||"OK";yes.className="pri";r.append(no,yes);b.append(r);m.append(b);xe.append(m);
+ const done=v=>{m.remove();res(v)};no.onclick=()=>done(null);yes.onclick=()=>done(ins.map(i=>i.value));
+ m.onclick=e=>{if(e.target===m)done(null)};
+ b.onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();yes.click()}if(e.key==="Escape")no.click()};
+ (ins[0]||yes).focus()})}
+function shrinkTo(f,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext("2d"),png=f.type==="image/png"&&max<=800;if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);cb(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.84))};im.onerror=()=>cb(null);im.src=r.result};r.onerror=()=>cb(null);r.readAsDataURL(f)}
+function pickImage(max,cb){imgMax=max;imgCb=cb;fileIn.click()}
+function darken(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=[0,2,4].map(i=>Math.round(parseInt(h.substr(i,2),16)*.82).toString(16).padStart(2,"0"));return"#"+n.join("")}
+function roots(){return Object.keys(ROOTS).map(k=>q(ROOTS[k])).filter(Boolean)}
+
+/* ---------- save / snapshot ---------- */
+function syncMaster(){try{const n=q("#mName").textContent.trim(),r=q("#mRole").textContent.trim(),b=q("#mBio").innerText.trim();if(n)M.name=n;if(r)M.role=r;if(b)M.bio=b;localStorage.setItem(MK,JSON.stringify(M))}catch(e){}}
+function cleanClone(el){
+ const c=el.cloneNode(true),all=[c,...c.querySelectorAll("*")];
+ all.forEach(n=>{n.removeAttribute("contenteditable");n.removeAttribute("spellcheck");n.classList.remove("xedit","xsel","reveal","in","left","right","sc","open","show");
+  if(n.style&&n.hasAttribute("style")){n.style.transitionDelay="";if(!n.getAttribute("style").trim())n.removeAttribute("style")}
+  if(!n.getAttribute("class"))n.removeAttribute("class")});
+ c.querySelectorAll(".adm-only").forEach(n=>n.setAttribute("hidden",""));
+ c.querySelectorAll("#mForm").forEach(n=>n.setAttribute("hidden",""));
+ c.querySelectorAll("details").forEach(n=>n.removeAttribute("open"));
+ const f=c.querySelector(".faq details");if(f)f.setAttribute("open","");
+ const mi=c.querySelector("#mImg");if(mi){mi.removeAttribute("src");if(M.photo)mi.setAttribute("data-pub",M.photo)}
+ const bg=c.querySelector("#burger");if(bg){bg.textContent="☰";bg.setAttribute("aria-expanded","false")}
+ return c.outerHTML}
+function build(){syncMaster();const html={};for(const k in ROOTS){const el=q(ROOTS[k]);if(el)html[k]=cleanClone(el)}
+ return{v:1,ts:Date.now(),html:html,theme:theme,title:document.title,desc:(q('meta[name="description"]')||{}).content||"",cfg:{phone:cfg.phone,phoneDisp:cfg.phoneDisp}}}
+function touch(){dirty=true;clearTimeout(saveT);saveT=setTimeout(save,500);stateTxt()}
+function save(){clearTimeout(saveT);if(!built)return true;try{localStorage.setItem(DK,JSON.stringify(build()));dirty=false;window.XOL_SRC="draft";stateTxt();return true}catch(e){toast("⚠ Save nahi hua (storage full). Badi photos hatao ya abhi content.js download kar lo.");return false}}
+function stateTxt(){const o=q("#xeState");if(!o)return;const s=window.XOL_SRC;o.textContent=(dirty?"Saving… ":"")+(s==="draft"?"✓ Draft is device par saved hai. Sabko dikhane ke liye “Download content.js” karke site me upload karo.":s==="published"?"Abhi content.js (published) wala design chal raha hai.":"Abhi original design hai. Edit karte hi draft auto-save hoga.")}
+
+/* ---------- edit mode ---------- */
+function markEditables(){
+ roots().forEach(r=>{r.querySelectorAll("*").forEach(el=>{
+  if(el.closest("svg,button,select,textarea,input,script,style,#xe,.adm-only,#mForm,"+NOEDIT))return;
+  if(el.parentElement&&el.parentElement.closest(".xedit"))return;
+  if(![...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim()))return;
+  if([...el.children].some(c=>!INL.has(c.tagName)))return;
+  el.classList.add("xedit");el.contentEditable="true";el.spellcheck=false})})}
+function setEdit(on){
+ if(on===editing)return;editing=on;document.body.classList.toggle("editing",on);
+ const chk=q("#xeMode");if(chk)chk.checked=on;
+ if(on){q("#nav").classList.remove("open");markEditables();detOpen=[...document.querySelectorAll("details")].map(d=>d.open);document.querySelectorAll("main details").forEach(d=>d.open=true);toast("Edit mode ON — kisi bhi text par click karke likho. Image/box par click karke neeche ka bar use karo.")}
+ else{select(null);document.querySelectorAll(".xedit").forEach(n=>{n.removeAttribute("contenteditable");n.removeAttribute("spellcheck");n.classList.remove("xedit")});
+  document.querySelectorAll("main details").forEach((d,i)=>{d.open=!!detOpen[i]});save()}}
+
+/* ---------- selection bar ---------- */
+const linkOf=e=>{const a=e.closest("a");if(a)return a;const l=e.querySelectorAll("a");return l.length===1?l[0]:null};
+const imgOf=e=>{if(e.tagName==="IMG")return e;const l=e.querySelectorAll("img");return l.length===1?l[0]:null};
+const btnOf=e=>{const b=e.closest("button");return b&&[...b.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())?b:null};
+const fieldOf=e=>{if(e.tagName==="FORM")return null;const l=e.querySelectorAll("input,textarea,select");return l.length===1?l[0]:null};
+function select(el){
+ if(sel)sel.classList.remove("xsel");sel=el;range=null;
+ if(!el){bar.hidden=true;xe.classList.remove("hasbar");return}
+ el.classList.add("xsel");bar.hidden=false;xe.classList.add("hasbar");
+ const t=el.tagName.toLowerCase(),c=(el.getAttribute("class")||"").replace(/\b(xsel|xedit|reveal|in)\b/g,"").trim().split(/\s+/)[0];
+ q(".xl",bar).textContent=t+(c?"."+c:"");
+ const show=(a,v)=>{q('[data-a="'+a+'"]',bar).hidden=!v};
+ show("link",!!linkOf(el));show("img",!!imgOf(el)||el.matches(".mark"));show("text",!!btnOf(el));show("fields",!!fieldOf(el));
+ q('[data-a="hide"]',bar).textContent=el.hasAttribute("data-xhide")?"👁 Show":"🙈 Hide"}
+function pick(t){const b=t.closest(BLOCK);if(b)select(b)}
+function fmt(cmd,val){document.execCommand("styleWithCSS",false,true);document.execCommand(cmd,false,val||null);touch()}
+function textFmt(cmd){const s=getSelection(),p=s.anchorNode&&(s.anchorNode.nodeType===3?s.anchorNode.parentElement:s.anchorNode);
+ if(s.rangeCount&&!s.isCollapsed&&p&&p.closest&&p.closest(".xedit")){fmt(cmd);return}
+ const m={bold:["fontWeight","800","400"],italic:["fontStyle","italic","normal"],underline:["textDecoration","underline","none"]}[cmd],cur=getComputedStyle(sel)[m[0]];
+ sel.style[m[0]]=(m[0]==="fontWeight"?parseInt(cur)>=700:cur.indexOf(m[1])===0)?m[2]:m[1];touch()}
+function applyColor(prop,val){
+ if(prop==="color"&&range&&sel&&sel.contains(range.commonAncestorContainer)){const s=getSelection();s.removeAllRanges();s.addRange(range);fmt("foreColor",val);range=null;return}
+ if(!sel)return;sel.style[prop]=val;touch()}
+function fsize(k){if(!sel)return;const cs=parseFloat(getComputedStyle(sel).fontSize)||16;sel.style.fontSize=Math.max(8,Math.round(cs*k*10)/10)+"px";touch()}
+function allowedDel(el){return[el,...el.querySelectorAll("[id]")].filter(n=>n.id).every(n=>ANCH.has(n.id))}
+async function act(a){
+ if(!sel&&a!=="desel")return;
+ switch(a){
+  case"desel":select(null);break;
+  case"up":{const p=sel.parentElement&&sel.parentElement.closest(BLOCK);if(p)select(p);else toast("Isse bada koi hissa nahi hai");break}
+  case"prev":case"next":{const sib=a==="prev"?sel.previousElementSibling:sel.nextElementSibling;if(!sib){toast("Isse aage nahi ja sakta");break}
+   if(a==="prev")sel.parentNode.insertBefore(sel,sib);else sel.parentNode.insertBefore(sib,sel);sel.scrollIntoView({block:"nearest"});touch();break}
+  case"dup":{if(sel.querySelector("[id]")||["HEADER","FORM"].includes(sel.tagName)){toast("Is hisse me special parts hain, copy nahi ho sakta. Card, FAQ, button, section jaise chhote hisse copy kar sakte ho.");break}
+   const c=sel.cloneNode(true);c.removeAttribute("id");[c,...c.querySelectorAll("*")].forEach(n=>n.classList.remove("xsel","reveal","in","left","right"));c.style.transitionDelay="";sel.after(c);select(c);touch();break}
+  case"hide":sel.toggleAttribute("data-xhide");select(sel);touch();break;
+  case"del":{if(!allowedDel(sel)){toast("Ye hissa site ke kaam ke liye zaroori hai. Delete ki jagah “Hide” use karo.");break}
+   const r=await ask("Ye hissa delete karna hai?",[],"Delete");if(r){sel.remove();select(null);touch()}break}
+  case"link":{const l=linkOf(sel);if(!l)break;const r=await ask("Link badlo",[{label:"URL — #contact, tel:+91…, https://…",value:l.getAttribute("href")||""}],"Save");if(!r)break;const v=r[0].trim();
+   if(/^\s*(javascript|vbscript|data):/i.test(v)){toast("Ye link allowed nahi hai");break}
+   l.setAttribute("href",v||"#");if(/^https?:/i.test(v)){l.target="_blank";l.rel="noopener"}else{l.removeAttribute("target");l.removeAttribute("rel")}touch();break}
+  case"img":{
+   if(sel.matches(".mark")){pickImage(700,d=>{theme.logo=d;rootEl.style.setProperty("--logo",'url("'+d+'")');touch();toast("Logo badal gaya (header, footer aur login me)")});break}
+   const im=imgOf(sel);if(!im)break;
+   if(im.id==="mImg")pickImage(600,d=>{M.photo=d;if(mSave())mPaint();touch()});
+   else pickImage(1400,d=>{im.src=d;im.removeAttribute("srcset");touch()});break}
+  case"text":{const b=btnOf(sel);if(!b)break;const nodes=[...b.childNodes].filter(n=>n.nodeType===3&&n.nodeValue.trim());
+   const r=await ask("Button ka text",[{label:"Text",value:nodes.map(n=>n.nodeValue.trim()).join(" ")}],"Save");if(!r)break;
+   nodes[0].nodeValue=" "+r[0].trim()+" ";nodes.slice(1).forEach(n=>n.remove());touch();break}
+  case"fields":{const f=fieldOf(sel);if(!f)break;
+   if(f.tagName==="SELECT"){const r=await ask("Dropdown ke options",[{label:"Ek line = ek option. Pehli line = “Select…” wala text.",value:[...f.options].map(o=>o.text).join("\n"),multi:true}],"Save");if(!r)break;
+    const L=r[0].split("\n").map(s=>s.trim()).filter(Boolean);if(!L.length)break;f.innerHTML="";L.forEach((t,i)=>{const o=document.createElement("option");o.textContent=t;if(i===0)o.value="";f.append(o)});touch()}
+   else{const r=await ask("Placeholder text",[{label:"Box ke andar dikhne wala text",value:f.getAttribute("placeholder")||""}],"Save");if(r){f.setAttribute("placeholder",r[0]);touch()}}break}
+  case"b":textFmt("bold");break;case"i":textFmt("italic");break;case"u":textFmt("underline");break;
+  case"fminus":fsize(.9);break;case"fplus":fsize(1.1);break;
+  case"al":sel.style.textAlign="left";touch();break;case"ac":sel.style.textAlign="center";touch();break;case"ar":sel.style.textAlign="right";touch();break;
+  case"rst":sel.removeAttribute("style");touch();break}}
+
+/* ---------- panel actions ---------- */
+function replaceAll(a,b){let n=0;if(!a||a===b)return 0;
+ roots().forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(t=>{if(t.parentElement.closest("script,style")||!t.nodeValue.includes(a))return;t.nodeValue=t.nodeValue.split(a).join(b);n++});
+  [r,...r.querySelectorAll("*")].forEach(el=>["href","src","alt","title","placeholder","aria-label"].forEach(k=>{const v=el.getAttribute(k);if(v&&!/^data:/.test(v)&&v.includes(a)){el.setAttribute(k,v.split(a).join(b));n++}}))});
+ if(document.title.includes(a)){document.title=document.title.split(a).join(b);n++}return n}
+function addSection(kind){
+ const T={
+ text:'<section><div class="wrap"><div class="head"><p class="badge">✨ New Section</p><h2>Your <em>Heading</em> Here</h2><p>Apna text yahan likho. Edit mode me is par click karke badlo.</p></div></div></section>',
+ cards:'<section class="soft"><div class="wrap"><div class="head"><p class="badge">⭐ Highlights</p><h2>Section <em>Title</em></h2><p>Short description yahan likho.</p></div><div class="g3"><article class="card"><div class="ic">⭐</div><h3>Card Title</h3><p>Card ka text yahan likho.</p></article><article class="card"><div class="ic r">🎯</div><h3>Card Title</h3><p>Card ka text yahan likho.</p></article><article class="card"><div class="ic g">✅</div><h3>Card Title</h3><p>Card ka text yahan likho.</p></article></div></div></section>',
+ split:'<section><div class="wrap about"><div class="logobox"><img alt="Photo" src="img/classroom.jpg" style="width:100%;border-radius:22px;display:block"></div><div><p class="badge">📖 New Section</p><h2>Heading <em>Here</em></h2><p>Apna text yahan likho. Photo par click karke 🖼 se badal sakte ho.</p><a class="btn" href="#contact">Button →</a></div></div></section>',
+ strip:'<div class="strip"><div class="wrap" style="text-align:center"><b>📢 Announcement:</b> Naye batch ke liye admission open hain! <a href="#contact" style="color:#ff7a8a;font-weight:700">Enquire now →</a></div></div>'};
+ const t=document.createElement("template");t.innerHTML=T[kind];const n=t.content.firstElementChild,ref=sel&&sel.closest("main>*");
+ if(ref)ref.after(n);else q("main").append(n);
+ if(editing)markEditables();select(n);n.scrollIntoView({behavior:"smooth",block:"center"});touch();panel.hidden=true}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportJS(){if(!save())return;const d=build();dl("content.js","/* XOLARA site content — Admin editor se bana. Is file ko index.html ke saath wale folder me replace karo. */\nwindow.XOL_SITE="+JSON.stringify(d).replace(/<\/script/gi,"<\\/script")+";\n","text/javascript");toast("content.js download ho gaya. Ise site folder me index.html ke saath replace karke hosting par upload karo.")}
+function importFile(f){const r=new FileReader();r.onload=()=>{try{let t=String(r.result).trim();const i=t.indexOf("{");t=t.slice(i,t.lastIndexOf("}")+1);const d=JSON.parse(t);if(!d||!d.html)throw 0;localStorage.setItem(DK,JSON.stringify(d));location.reload()}catch(e){toast("Ye valid content.js / JSON file nahi hai")}};r.readAsText(f)}
+function setVar(k,v){theme.vars[k]=v;rootEl.style.setProperty(k,v);if(k==="--red"){const d=darken(v);theme.vars["--red2"]=d;rootEl.style.setProperty("--red2",d)}touch()}
+function setFont(which,name){theme[which]=name;if(name){xolFont(name);rootEl.style.setProperty(which==="fh"?"--fh":"--fb",'"'+name+'"')}else rootEl.style.removeProperty(which==="fh"?"--fh":"--fb");touch()}
+function resetTheme(){["--red","--red2","--blue","--navy","--navy2","--fh","--fb","--logo"].forEach(p=>rootEl.style.removeProperty(p));theme.vars={};theme.fh=theme.fb=theme.logo="";
+ COLS.forEach(c=>{const i=q('[data-v="'+c[0]+'"]',panel);if(i)i.value=c[2]});q("#xeFh").value="";q("#xeFb").value="";touch();toast("Colors, fonts aur logo original par aa gaye")}
+
+/* ---------- UI ---------- */
+function buildUI(){
+ xe=document.createElement("div");xe.id="xe";
+ const opt=(a,sel)=>'<option value="">Default</option>'+a.map(f=>'<option'+(f===sel?" selected":"")+'>'+f+'</option>').join("");
+ xe.innerHTML='<button class="xefab" type="button" id="xeFab">🛠 Edit Site</button>'
+ +'<div class="xpanel" id="xePanel" hidden>'
+ +'<div class="xh"><b>🛠 Website Editor</b><button class="xbtn ghost" type="button" data-p="close" style="margin:0">✕</button></div>'
+ +'<label class="xmode"><input type="checkbox" id="xeMode"> <span>✏️ Edit mode — click karke text/image/box badlo</span></label>'
+ +'<p class="xs" id="xeState"></p>'
+ +'<div class="xg open"><button class="xgh" type="button" data-g><span>🎨 Colors, Fonts &amp; Logo</span><span>⌄</span></button><div class="xgb">'
+ +COLS.map(c=>'<label>'+c[1]+'<input type="color" data-v="'+c[0]+'" value="'+(theme.vars[c[0]]||c[2])+'"></label>').join("")
+ +'<label>Heading font<select id="xeFh">'+opt(FONTS.h,theme.fh)+'</select></label><label>Body font<select id="xeFb">'+opt(FONTS.b,theme.fb)+'</select></label>'
+ +'<div class="xrow"><button class="xbtn" type="button" data-p="logo">🖼 Change logo</button><button class="xbtn ghost" type="button" data-p="rtheme">↩ Reset look</button></div></div></div>'
+ +'<div class="xg"><button class="xgh" type="button" data-g><span>➕ Add new section</span><span>⌄</span></button><div class="xgb"><p class="xs">Naya section selected section ke baad judega (kuch select nahi to sabse neeche).</p><div class="xrow">'
+ +'<button class="xbtn" type="button" data-s="text">📝 Text</button><button class="xbtn" type="button" data-s="cards">🗂 3 Cards</button><button class="xbtn" type="button" data-s="split">🖼 Photo + Text</button><button class="xbtn" type="button" data-s="strip">📢 Announcement</button></div></div></div>'
+ +'<div class="xg"><button class="xgh" type="button" data-g><span>📞 Phone number (poori site me)</span><span>⌄</span></button><div class="xgb"><label>Naya number (jaise +91 98765 43210)<input id="xePh" inputmode="tel"></label><p class="xs">Call link, WhatsApp button aur enquiry form sab me badal jayega.</p><button class="xbtn" type="button" data-p="phone">Apply</button></div></div>'
+ +'<div class="xg"><button class="xgh" type="button" data-g><span>🔎 Find &amp; Replace</span><span>⌄</span></button><div class="xgb"><label>Dhundo<input id="xeFind"></label><label>Replace with<input id="xeRep"></label><button class="xbtn" type="button" data-p="replace">Replace everywhere</button></div></div>'
+ +'<div class="xg"><button class="xgh" type="button" data-g><span>🌐 Page title &amp; description</span><span>⌄</span></button><div class="xgb"><label>Browser tab title<input id="xeTitle"></label><label>Google description<textarea id="xeDesc" rows="3"></textarea></label><button class="xbtn" type="button" data-p="meta">Apply</button></div></div>'
+ +'<div class="xg open"><button class="xgh" type="button" data-g><span>💾 Save &amp; Publish</span><span>⌄</span></button><div class="xgb"><p class="xs">Auto-save is device ke browser me hota hai. Dusre log tabhi dekhenge jab content.js site par upload ho.</p>'
+ +'<button class="xbtn full" type="button" data-p="export">⬇ Download content.js (publish)</button><button class="xbtn ghost full" type="button" data-p="import">⬆ Import content.js</button><button class="xbtn red full" type="button" data-p="discard">🗑 Draft hatao (published par wapas)</button></div></div>'
+ +'<button class="xbtn ghost full" type="button" data-p="logout" style="margin-top:18px">Logout</button></div>'
+ +'<div class="xbar" id="xeBar" hidden><span class="xl"></span>'
+ +'<button type="button" data-a="up">⬆ Parent</button><button type="button" data-a="prev">⇦ Pehle</button><button type="button" data-a="next">Baad me ⇨</button><button type="button" data-a="dup">⧉ Copy</button><button type="button" data-a="hide">🙈 Hide</button><button type="button" data-a="del" class="danger">🗑</button><span class="xsep"></span>'
+ +'<button type="button" data-a="link" hidden>🔗 Link</button><button type="button" data-a="img" hidden>🖼 Photo</button><button type="button" data-a="text" hidden>✎ Text</button><button type="button" data-a="fields" hidden>⌨ Fields</button>'
+ +'<span class="xsep"></span><button type="button" data-a="b"><b>B</b></button><button type="button" data-a="i"><i>I</i></button><button type="button" data-a="u"><u>U</u></button><button type="button" data-a="fminus">A−</button><button type="button" data-a="fplus">A+</button>'
+ +'<button type="button" data-a="al">⇤</button><button type="button" data-a="ac">↔</button><button type="button" data-a="ar">⇥</button>'
+ +'<label>Aa<input type="color" id="xcT" value="#d7152b"></label><label>▮<input type="color" id="xcB" value="#ffffff"></label>'
+ +'<button type="button" data-a="rst">↺ Style</button><button type="button" data-a="desel">✕</button></div>';
+ document.body.append(xe);
+ panel=q("#xePanel",xe);bar=q("#xeBar",xe);fab=q("#xeFab",xe);
+ fileIn=document.createElement("input");fileIn.type="file";fileIn.accept="image/png,image/jpeg,image/webp";fileIn.hidden=true;xe.append(fileIn);
+ impIn=document.createElement("input");impIn.type="file";impIn.accept=".js,.json,text/javascript,application/json";impIn.hidden=true;xe.append(impIn);
+ fileIn.onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>10*1024*1024){toast("Photo JPG, PNG ya WebP aur 10 MB se chhoti honi chahiye");return}shrinkTo(f,imgMax,d=>{if(!d)toast("Photo read nahi hui");else imgCb(d)})};
+ impIn.onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importFile(f)};
+ fab.onclick=()=>{panel.hidden=!panel.hidden;if(!panel.hidden){q("#xeTitle").value=document.title;q("#xeDesc").value=(q('meta[name="description"]')||{}).content||"";q("#xePh").value=cfg.phoneDisp;stateTxt()}};
+ q("#xeMode",xe).onchange=e=>{setEdit(e.target.checked);if(e.target.checked)panel.hidden=true};
+ panel.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-g]");if(g){g.parentElement.classList.toggle("open");return}
+  const s=e.target.closest("[data-s]");if(s){addSection(s.dataset.s);return}
+  const b=e.target.closest("[data-p]");if(!b)return;
+  switch(b.dataset.p){
+   case"close":panel.hidden=true;break;
+   case"logo":pickImage(700,d=>{theme.logo=d;rootEl.style.setProperty("--logo",'url("'+d+'")');touch();toast("Logo badal gaya")});break;
+   case"rtheme":resetTheme();break;
+   case"phone":{const disp=q("#xePh").value.trim(),dg=disp.replace(/\D/g,"");if(dg.length<8||dg.length>15){toast("Sahi phone number likho (country code ke saath)");break}
+    const n=replaceAll(cfg.phoneDisp,disp)+replaceAll(cfg.phone,dg);cfg.phone=dg;cfg.phoneDisp=disp;touch();toast("Number badal gaya ("+n+" jagah)");break}
+   case"replace":{const a=q("#xeFind").value,r=q("#xeRep").value;if(!a){toast("Pehle “Dhundo” me kuch likho");break}const n=replaceAll(a,r);touch();toast(n?n+" jagah badla":"Ye text nahi mila");break}
+   case"meta":{document.title=q("#xeTitle").value.trim()||document.title;const m=q('meta[name="description"]');if(m)m.setAttribute("content",q("#xeDesc").value.trim());touch();toast("Title/description badal gaya");break}
+   case"export":exportJS();break;
+   case"import":impIn.click();break;
+   case"discard":{const r=await ask("Is device ka draft hata dein? Site published (content.js) ya original design par wapas aa jayegi.",[],"Haan, hatao");if(r){try{localStorage.removeItem(DK)}catch(x){}dirty=false;built=false;location.reload()}break}
+   case"logout":panel.hidden=true;setAdmin(false);break}});
+ panel.addEventListener("input",e=>{const v=e.target.dataset.v;if(v)setVar(v,e.target.value)});
+ q("#xeFh",xe).onchange=e=>setFont("fh",e.target.value);q("#xeFb",xe).onchange=e=>setFont("fb",e.target.value);
+ bar.addEventListener("mousedown",e=>{if(!e.target.closest("input"))e.preventDefault()});
+ bar.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)act(b.dataset.a)});
+ q("#xcT",bar).oninput=e=>applyColor("color",e.target.value);q("#xcB",bar).oninput=e=>applyColor("backgroundColor",e.target.value);
+}
+
+/* ---------- global listeners (edit mode me hi kaam karte hain) ---------- */
+document.addEventListener("click",e=>{if(!editing||e.target.closest("#xe"))return;e.preventDefault();e.stopPropagation();pick(e.target)},true);
+document.addEventListener("submit",e=>{if(editing){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener("input",e=>{if(editing&&e.target.closest&&e.target.closest(".xedit"))touch()});
+document.addEventListener("keydown",e=>{
+ if(!editing)return;const t=e.target.closest&&e.target.closest(".xedit");if(!t)return;
+ if(e.key==="Enter"){e.preventDefault();if(t.tagName==="P"||t.id==="mBio")document.execCommand("insertLineBreak");else t.blur()}
+ else if(e.key===" "&&t.closest("summary")){e.preventDefault();document.execCommand("insertText",false," ")}});
+document.addEventListener("paste",e=>{if(!editing||!(e.target.closest&&e.target.closest(".xedit")))return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))});
+document.addEventListener("drop",e=>{if(editing&&e.target.closest&&e.target.closest(".xedit"))e.preventDefault()});
+document.addEventListener("selectionchange",()=>{if(!editing)return;const s=getSelection();if(s.rangeCount&&!s.isCollapsed&&s.anchorNode){const p=s.anchorNode.nodeType===3?s.anchorNode.parentElement:s.anchorNode;if(p&&p.closest&&p.closest(".xedit"))range=s.getRangeAt(0).cloneRange()}});
+addEventListener("beforeunload",()=>{if(dirty)save()});
+
+window.xeAdmin=function(on){
+ if(on&&!xe){buildUI();built=true}
+ if(!xe)return;
+ fab.hidden=!on;if(!on){setEdit(false);panel.hidden=true;select(null)}};
+window.xeAdmin(isAdm());
+})();
+
+</script>
+</body>
+</html>
